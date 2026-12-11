@@ -55,12 +55,14 @@
 
 كيبل التلفون اللي في الجهاز (لـ CarPlay / Android Auto) ما ينفع لـ adb، لازم الاتصال يكون عن طريق الواي فاي.
 
-### عنوان جهازي
+### عنوان شاشة السيارة (مو جهاز Carlinkit)
+
+العنوان هذا حق **شاشة السيارة نفسها**: Android 9، الموديل `ac8x_demo` (MediaTek AC8x)، النظام `userdebug` / `test-keys`. جهاز Carlinkit (X7) جهاز ثاني وله عنوان ثاني.
 
 | | |
 |---|---|
 | الشبكة | `wlan0` |
-| IP الجهاز | `10.96.145.24` |
+| IP الشاشة | `10.96.145.24` |
 | adb | المنفذ `5555` (adbd شغال، ما يحتاج `adb pair`) |
 | صفحة الويب | `http://10.96.145.24:8080` |
 
@@ -78,7 +80,7 @@ adb devices
 ## For Claude Code
 
 You run inside Termux **on the Carlinkit box itself** (Android, device name X7, about page «AutoKit-TBox», SIM from du).
-You reach the system through `adb` connected to `localhost` (or `<box IP>:<port>` if I said you run on my phone; then use that serial everywhere below instead of `localhost`). My box's last known address: `10.96.145.24:5555` (adbd on 5555, no pairing; web page on `:8080`); the IP can change, so confirm it with me if `adb connect` fails. Talk to me in Arabic; keep commands in English.
+You reach the system through `adb` connected to `localhost` (or `<box IP>:<port>` if I said you run on my phone; then use that serial everywhere below instead of `localhost`). Note: `10.96.145.24:5555` is **not** the Carlinkit box. It is the car's own head unit (Android 9, model `ac8x_demo`, MediaTek AC8x, `userdebug`/`test-keys` build; adbd on 5555, no pairing; web page on `:8080`). Only connect to it if I ask you to work on the car screen; it also runs climate and car controls, so stay read-only there unless I approve each change. The IP can change, so confirm it with me if `adb connect` fails. Talk to me in Arabic; keep commands in English.
 The box sits in a moving car: keep every step short, and never ask me to do something long on the screen while driving.
 
 ### Hard rules

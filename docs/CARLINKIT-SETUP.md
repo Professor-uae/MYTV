@@ -55,6 +55,22 @@
 
 كيبل التلفون اللي في الجهاز (لـ CarPlay / Android Auto) ما ينفع لـ adb، لازم الاتصال يكون عن طريق الواي فاي.
 
+### عنوان جهازي
+
+| | |
+|---|---|
+| الشبكة | `wlan0` |
+| IP الجهاز | `10.96.145.24` |
+| adb | المنفذ `5555` (adbd شغال، ما يحتاج `adb pair`) |
+| صفحة الويب | `http://10.96.145.24:8080` |
+
+```
+adb connect 10.96.145.24:5555
+adb devices
+```
+أول مرة اضغط **Allow** على شاشة السيارة. الـ IP ممكن يتغيّر إذا تغيّرت الشبكة أو طفى الجهاز وشغل، فتأكد منه في أسفل الشاشة قبل الاتصال.
+لا تخلّي adb على 5555 شغال على واي فاي عام، استخدمه على هوتسبوت تلفونك بس.
+
 </div>
 
 ---
@@ -62,7 +78,7 @@
 ## For Claude Code
 
 You run inside Termux **on the Carlinkit box itself** (Android, device name X7, about page «AutoKit-TBox», SIM from du).
-You reach the system through `adb` connected to `localhost` (or `<box IP>:<port>` if I said you run on my phone; then use that serial everywhere below instead of `localhost`). Talk to me in Arabic; keep commands in English.
+You reach the system through `adb` connected to `localhost` (or `<box IP>:<port>` if I said you run on my phone; then use that serial everywhere below instead of `localhost`). My box's last known address: `10.96.145.24:5555` (adbd on 5555, no pairing; web page on `:8080`); the IP can change, so confirm it with me if `adb connect` fails. Talk to me in Arabic; keep commands in English.
 The box sits in a moving car: keep every step short, and never ask me to do something long on the screen while driving.
 
 ### Hard rules
